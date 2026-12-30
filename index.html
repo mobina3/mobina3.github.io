@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <title>Mob portfolio</title>
+  <meta name="claude:search"
+    content="A one-page bilingual Persian and English portfolio for Mob, a content writer. Black liquid-glass design with a scroll-driven 3D scene, a language entry screen, an accordion of websites and a step-by-step process.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+
+<body class="locked">
+
+  <!-- 3D background -->
+  <div class="ambient" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- 1. language gate -->
+  <div id="gate" role="dialog" aria-modal="true" aria-label="Language">
+    <div class="counter" id="counter" dir="ltr">000</div>
+    <div class="choices" id="choices">
+      <button class="choice glass tilt" data-lang="fa" lang="fa" dir="rtl"><b>فارسی</b><span>ورود به
+          سایت</span></button>
+      <button class="choice glass tilt" data-lang="en" lang="en" dir="ltr"><b>English</b><span>Enter the
+          site</span></button>
+    </div>
+  </div>
+
+  <header class="bar glass">
+    <a class="brand" href="#home">Mob</a>
+    <nav>
+      <a href="#sites" data-t="navSites"></a>
+      <a href="#process" data-t="navProcess"></a>
+      <a href="#contact" data-t="navContact"></a>
+    </nav>
+    <button class="lang" id="langSwitch" type="button"></button>
+  </header>
+
+  <main>
+    <!-- 2. hero -->
+    <section class="hero" id="home">
+      <figure class="portrait">
+        <span class="orbit"></span>
+        <img id="photo" src="assets/photo.svg" alt="Mob">
+        <figcaption data-t="photoHint"></figcaption>
+      </figure>
+      <div class="card tilt">
+        <h1 data-t="hello"></h1>
+        <p class="role" data-t="role"></p>
+        <p class="intro" data-t="intro"></p>
+        <p class="logos-title" data-t="logosTitle"></p>
+        <ul class="logos" id="logos"></ul>
+      </div>
+    </section>
+
+    <!-- 3. websites accordion -->
+    <section class="sites" id="sites">
+      <div class="head">
+        <h2 data-t="sitesTitle"></h2>
+        <p data-t="sitesLead"></p>
+      </div>
+      <div class="stack" id="stack"></div>
+      <!-- 4. single button -->
+      <a class="cta tilt" href="#process" data-t="cta"></a>
+    </section>
+
+    <!-- 5. showcase -->
+    <section class="show" id="process">
+      <div class="show-intro">
+        <h2 class="huge" data-t="thisIs"></h2>
+        <p data-t="thisLead"></p>
+        <dl class="facts glass">
+          <div>
+            <dt data-t="factRole"></dt>
+            <dd data-t="factRoleV"></dd>
+          </div>
+          <div>
+            <dt data-t="factSince"></dt>
+            <dd data-t="factSinceV"></dd>
+          </div>
+          <div>
+            <dt data-t="factTools"></dt>
+            <dd data-t="factToolsV"></dd>
+          </div>
+        </dl>
+        <img class="mascot mascot-big" alt="">
+      </div>
+      <div class="track" id="track">
+        <div class="pin">
+          <div class="steps" id="steps"></div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. contact -->
+    <section class="contact" id="contact">
+      <img class="mascot mascot-small" alt="">
+      <h2 class="huge" data-t="contactTitle"></h2>
+      <p data-t="contactLead"></p>
+      <div class="mail glass">
+        <bdi id="email"></bdi>
+        <button type="button" id="copy" data-t="copy"></button>
+      </div>
+      <ul class="socials" id="socials"></ul>
+    </section>
+  </main>
+
+  <script src="js/content.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/notes.js"></script>
+</body>
+
+</html>
